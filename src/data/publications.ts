@@ -20,6 +20,18 @@ export interface Publication {
 export const publications: Publication[] = [
   // ===== 2026 =====
   {
+    id: 86,
+    authors: 'Gwon, N. H., Yun, D., Son, H., Jung, E. Y., Jeung, M., Pyo, J., Cho, K. H., & Baek, S. S.',
+    title: 'Deep reinforcement learning-based optimal weir operation to control cyanobacteria under extreme hydrological and temperature variations',
+    journal: 'Journal of Water Process Engineering',
+    year: 2026,
+    volume: '92',
+    pages: '110685',
+    researchArea: 'water-quality-hab',
+    category: 'international',
+    authorRole: 'corresponding',
+  },
+  {
     id: 85,
     authors: 'Jeung, M., Son, G., Kim, M., & Baek, S. S.',
     title: 'Energy-efficient water quality modeling using memristor-based neuromorphic computing',
