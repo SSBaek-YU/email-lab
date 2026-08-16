@@ -2,11 +2,13 @@ name: Update Scholar Stats
 
 on:
   schedule:
-    - cron: '0 3 * * 1' # every Monday 03:00 UTC
+    # 1st and 15th of every month at 03:00 UTC (12:00 KST) — fortnightly.
+    - cron: '0 3 1,15 * *'
   workflow_dispatch: # allow manual runs from the Actions tab
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   update:
@@ -21,6 +23,7 @@ jobs:
           node-version: 22
 
       - name: Fetch Scholar stats
+        id: fetch
         run: node scripts/update-scholar.mjs
 
       - name: Commit if changed
@@ -34,3 +37,72 @@ jobs:
             git commit -m "chore: update Google Scholar stats"
             git push
           fi
+
+      # Google occasionally blocks the runner, which is harmless on its own.
+      # Only once the data has actually gone stale do we raise an alert — as a
+      # GitHub issue, so the notification arrives by email without anyone
+      # having to watch the Actions tab.
+      - name: Open an alert issue if the stats are stale
+        if: steps.fetch.outputs.stale == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AGE: ${{ steps.fetch.outputs.age_days }}
+          LAST: ${{ steps.fetch.outputs.last_updated }}
+          REASON: ${{ steps.fetch.outputs.reason }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create scholar-stale --color D93F0B \
+            --description "Scholar stats have not refreshed" 2>/dev/null || true
+
+          body=$(cat <<EOF
+          The Google Scholar metrics on the Publications page have not refreshed
+          for **$AGE days** (last successful update: \`$LAST\`).
+
+          Most recent failure reason:
+
+          > $REASON
+
+          This usually means Google served a CAPTCHA to the GitHub Actions
+          runner, which normally clears by itself. If it keeps happening, the
+          profile page layout may have changed and
+          \`scripts/update-scholar.mjs\` needs updating.
+
+          **To refresh manually right now:**
+
+          \`\`\`
+          node scripts/update-scholar.mjs
+          \`\`\`
+
+          Then commit \`src/data/scholar.json\`. This issue closes automatically
+          on the next successful run.
+
+          Workflow run: $RUN_URL
+          EOF
+          )
+
+          existing=$(gh issue list --label scholar-stale --state open \
+            --json number --jq '.[0].number // empty')
+
+          if [ -n "$existing" ]; then
+            echo "Issue #$existing is already open; adding a comment."
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create \
+              --title "Scholar stats are stale ($AGE days since last update)" \
+              --body "$body" \
+              --label scholar-stale \
+              --assignee "${{ github.repository_owner }}"
+          fi
+
+      - name: Close the alert issue once stats refresh again
+        if: steps.fetch.outputs.stale == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LAST: ${{ steps.fetch.outputs.last_updated }}
+        run: |
+          for n in $(gh issue list --label scholar-stale --state open \
+            --json number --jq '.[].number'); do
+            echo "Closing #$n — stats refreshed successfully."
+            gh issue close "$n" \
+              --comment "Scholar stats refreshed successfully on \`$LAST\`. Closing."
+          done

@@ -15,6 +15,11 @@ import path from 'node:path';
 const AUTHOR_ID = 'JarDiqkAAAAJ'; // Prof. Sang-Soo Baek
 const AUTHOR_NAME = 'Baek'; // sanity check that we parsed the right profile
 
+// How long the published stats may go without a successful refresh before the
+// workflow opens an alert issue. The schedule runs fortnightly, so this
+// tolerates one missed run and reacts on the second.
+const STALE_AFTER_DAYS = 30;
+
 // Same profile, different frontends — if one host rate-limits, try the next.
 const HOSTS = ['scholar.google.com', 'scholar.google.co.kr'];
 
@@ -97,28 +102,55 @@ function isSane(next, prev) {
   return true;
 }
 
-const html = await fetchProfile();
-if (!html) {
-  warn('Could not fetch Google Scholar; leaving scholar.json unchanged.');
-  process.exit(0);
+/** Expose a value to later workflow steps via the step's outputs. */
+function setOutput(key, value) {
+  if (process.env.GITHUB_OUTPUT) {
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, `${key}=${value}\n`);
+  }
 }
 
-if (!html.includes(AUTHOR_NAME)) {
-  warn(`fetched page does not mention "${AUTHOR_NAME}"; leaving scholar.json unchanged.`);
-  process.exit(0);
+/** Whole days since the stats were last successfully refreshed. */
+function daysSinceUpdate(prev) {
+  if (!prev?.updatedAt) return Infinity;
+  const then = Date.parse(`${prev.updatedAt}T00:00:00Z`);
+  if (Number.isNaN(then)) return Infinity;
+  return Math.floor((Date.now() - then) / 86_400_000);
 }
 
-const metrics = parseMetrics(html);
-if (!metrics) {
-  warn('Could not parse metrics; leaving scholar.json unchanged.');
+/**
+ * Give up on this run without failing it. A single blocked fetch is routine,
+ * so the workflow only raises an alert once the data has gone STALE_AFTER_DAYS
+ * without a successful refresh — roughly two missed fortnightly runs.
+ */
+function bail(reason, prev) {
+  warn(`${reason} Leaving scholar.json unchanged.`);
+  const age = daysSinceUpdate(prev);
+  const stale = age > STALE_AFTER_DAYS;
+  setOutput('stale', String(stale));
+  setOutput('age_days', age === Infinity ? 'unknown' : String(age));
+  setOutput('last_updated', prev?.updatedAt ?? 'never');
+  setOutput('reason', reason);
+  if (stale) {
+    console.log(`Stats are ${age} days old (threshold ${STALE_AFTER_DAYS}) — alerting.`);
+  } else {
+    console.log(`Stats are ${age} days old — within tolerance, no alert.`);
+  }
   process.exit(0);
 }
 
 const prev = fs.existsSync(outPath) ? JSON.parse(fs.readFileSync(outPath, 'utf8')) : null;
-if (!isSane(metrics, prev)) {
-  warn('Parsed values look wrong; leaving scholar.json unchanged.');
-  process.exit(0);
+
+const html = await fetchProfile();
+if (!html) bail('Could not fetch Google Scholar.', prev);
+
+if (!html.includes(AUTHOR_NAME)) {
+  bail(`Fetched page does not mention "${AUTHOR_NAME}".`, prev);
 }
+
+const metrics = parseMetrics(html);
+if (!metrics) bail('Could not parse the metrics table.', prev);
+
+if (!isSane(metrics, prev)) bail('Parsed values failed the sanity checks.', prev);
 
 const stats = {
   ...metrics,
@@ -127,3 +159,5 @@ const stats = {
 
 fs.writeFileSync(outPath, JSON.stringify(stats, null, 2) + '\n');
 console.log('Updated src/data/scholar.json:', stats);
+setOutput('stale', 'false');
+setOutput('last_updated', stats.updatedAt);
