@@ -21,8 +21,6 @@ jobs:
           node-version: 22
 
       - name: Fetch Scholar stats
-        env:
-          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: node scripts/update-scholar.mjs
 
       - name: Commit if changed

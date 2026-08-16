@@ -1,6 +1,9 @@
 {
-  "totalCitations": 3410,
+  "totalCitations": 3421,
+  "citationsSince": 3085,
   "hIndex": 30,
-  "i10Index": 54,
-  "updatedAt": "2026-08-15"
+  "hIndexSince": 28,
+  "i10Index": 55,
+  "i10IndexSince": 54,
+  "updatedAt": "2026-08-16"
 }
