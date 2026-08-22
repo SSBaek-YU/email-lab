@@ -20,6 +20,16 @@ export interface Publication {
 export const publications: Publication[] = [
   // ===== 2026 =====
   {
+    id: 87,
+    authors: 'Oh, H., Baek, S. S., & Hur, J.',
+    title: 'Explainable machine learning for water quality prediction across freshwater systems and water infrastructure: A comprehensive review',
+    journal: 'Environmental Technology & Innovation',
+    year: 2026,
+    pages: '105166',
+    researchArea: 'environmental-ai',
+    category: 'international',
+  },
+  {
     id: 86,
     authors: 'Gwon, N. H., Yun, D., Son, H., Jung, E. Y., Jeung, M., Pyo, J., Cho, K. H., & Baek, S. S.',
     title: 'Deep reinforcement learning-based optimal weir operation to control cyanobacteria under extreme hydrological and temperature variations',
