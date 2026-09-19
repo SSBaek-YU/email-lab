@@ -46,6 +46,7 @@ const completed = projects.filter((p) => p.status === 'completed');
                 <div class="project-meta">
                   <span><strong>Funding:</strong> {project.fundingAgency}</span>
                   <span><strong>Period:</strong> {project.period}</span>
+                  {project.role && <span><strong>Role:</strong> {project.role}</span>}
                 </div>
               </article>
             ))}
