@@ -50,6 +50,7 @@ export const people: Person[] = [
       'Assistant Professor, Yeungnam University (2022–present)',
       'Editor, Water Research (2026–present)',
       'Associate Editor, Water Research (2025–2026)',
+      'Secretary, Academic Committee & Editorial Committee, Korean Society on Water Environment (2025–2026)',
       'Elsevier & Stanford World\'s Top 2% Scientists (2025)',
     ],
   },

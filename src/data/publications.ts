@@ -20,6 +20,18 @@ export interface Publication {
 export const publications: Publication[] = [
   // ===== 2026 =====
   {
+    id: 88,
+    authors: 'Lee, H., Zhumabieke, M., Lee, S., Baek, S. S., Lee, S. D., & Park, J. H.',
+    title: 'Disrupted flow regimes amplify climate-driven variability in cyanobacteria and CH4 dynamics in weir-regulated rivers',
+    journal: 'Ecological Indicators',
+    year: 2026,
+    volume: '191',
+    pages: '115490',
+    doi: '10.1016/j.ecolind.2026.115490',
+    researchArea: 'water-quality-hab',
+    category: 'international',
+  },
+  {
     id: 87,
     authors: 'Oh, H., Baek, S. S., & Hur, J.',
     title: 'Explainable machine learning for water quality prediction across freshwater systems and water infrastructure: A comprehensive review',
@@ -565,19 +577,6 @@ export const publications: Publication[] = [
     category: 'international',
   },
   {
-    id: 39,
-    authors: 'Chun, J. A., Lee, H. J., Im, S. H., Kim, D., & Baek, S. S.',
-    title: 'Comparative assessment of frost event prediction models using logistic regression, random forest, and LSTM networks',
-    journal: 'Journal of Korea Water Resources Association',
-    year: 2021,
-    volume: '54',
-    issue: '9',
-    pages: '667–680',
-    researchArea: 'environmental-ai',
-    category: 'international',
-    authorRole: 'corresponding',
-  },
-  {
     id: 38,
     authors: 'Baek, S. S., Pyo, J., Kwon, Y. S., Chun, S. J., Baek, S. H., Ahn, C. Y., Oh, H. M., Kim, Y. O., & Cho, K. H.',
     title: 'Deep learning for simulating harmful algal blooms using ocean numerical model',
@@ -1017,6 +1016,19 @@ export const publications: Publication[] = [
     researchArea: 'environmental-ai',
   },
   {
+    id: 7.45,
+    authors: 'Chun, J. A., Lee, H. J., Im, S. H., Kim, D., & Baek, S. S.',
+    title: 'Comparative assessment of frost event prediction models using logistic regression, random forest, and LSTM networks',
+    journal: 'Journal of Korea Water Resources Association',
+    year: 2021,
+    volume: '54',
+    issue: '9',
+    pages: '667–680',
+    researchArea: 'environmental-ai',
+    category: 'domestic',
+    authorRole: 'corresponding',
+  },
+  {
     id: 7.4,
     category: 'domestic',
     authors: '표종철, 박상훈, 조경화, & 백상수',
@@ -1049,9 +1061,8 @@ export const publications: Publication[] = [
     pages: '53–64',
     researchArea: 'hydro-modeling',
   },
-  // ===== 2013 =====
   {
-    id: 2,
+    id: 7.1,
     authors: 'Jung, J. W., Park, H. N., Choi, D. H., Baek, S. S., Yoon, K. S., Baek, W. J., Beam, J. A., & Lim, B. J.',
     title: 'Analysis of first flush of recreation park and removal rate according to rainfall-runoff storage depth',
     journal: 'Journal of Korean Society on Water Environment',
@@ -1060,7 +1071,7 @@ export const publications: Publication[] = [
     issue: '5',
     pages: '648–655',
     researchArea: 'hydro-modeling',
-    category: 'international',
+    category: 'domestic',
   },
 ];
 
