@@ -1,0 +1,535 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/site';
+import { researchAreas } from '../data/research';
+import { publications, getInternationalPubs } from '../data/publications';
+import { getCurrentMembers, getPIInfo } from '../data/people';
+import { getLangFromPath, langBase } from '../i18n/config';
+import { useT } from '../i18n/ui';
+import { siteText, researchText, roleText } from '../i18n/content';
+
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+const intlPubs = getInternationalPubs();
+const latestPubs = intlPubs.slice(0, 5);
+const members = getCurrentMembers().slice(0, 8);
+const pi = getPIInfo();
+const lang = getLangFromPath(Astro.url.pathname);
+const t = useT(lang);
+const lb = langBase(lang);
+const isEn = lang === 'en';
+---
+
+<BaseLayout
+  title="Home"
+  description={t('meta.home')}
+>
+  <!-- Hero Section -->
+  <section class="hero">
+    <img src={`${base}images/home/hero.jpg`} alt="" class="hero-bg" aria-hidden="true" />
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-panel">
+      <div class="container hero-content">
+      <p class="hero-dept">{isEn ? `${siteConfig.department}, ${siteConfig.university}` : `${siteText(lang, 'university', siteConfig.university)} ${siteText(lang, 'department', siteConfig.department)}`}</p>
+      <h1 class="hero-title">{siteText(lang, 'labName', siteConfig.labName)}</h1>
+      <p class="hero-title-ko">{isEn ? siteConfig.labNameKo : siteConfig.labName}</p>
+      <p class="hero-slogan">&ldquo;{siteConfig.slogan}&rdquo;</p>
+
+      <div class="hero-pillars">
+        <span class="pillar">{t('home.pillar1')}</span>
+        <span class="pillar-dot"></span>
+        <span class="pillar">{t('home.pillar2')}</span>
+        <span class="pillar-dot"></span>
+        <span class="pillar">{t('home.pillar3')}</span>
+        <span class="pillar-dot"></span>
+        <span class="pillar">{t('home.pillar4')}</span>
+      </div>
+
+      <div class="hero-actions">
+        <a href={`${lb}research/`} class="btn btn-primary">{t('home.ourResearch')}</a>
+        <a href={`${lb}publications/`} class="btn btn-outline btn-outline-white">{t('nav.publications')}</a>
+        <a
+          href={siteConfig.scholarUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline btn-outline-white"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/>
+          </svg>
+          Google Scholar
+        </a>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Lab -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">{t('home.aboutTitle')}</h2>
+      <div class="about-home">
+        <p>{t('home.about1')}</p>
+        <p>{t('home.about2')}</p>
+        <p>{t('home.about3')}</p>
+        <p><strong>{t('home.about4a')}</strong> {t('home.about4b')}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Areas with Images -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">{t('home.researchAreas')}</h2>
+      <div class="grid grid-2 research-grid">
+        {researchAreas.map((area) => (
+          <a href={`${lb}research/#${area.id}`} class="card research-card">
+            {area.image && (
+              <div class="research-card-img-wrap">
+                <img
+                  src={`${base}${area.image.replace(/^\//, '')}`}
+                  alt={researchText(lang, area).title}
+                  class="research-card-img"
+                  loading="lazy"
+                />
+              </div>
+            )}
+            <div class="research-card-body">
+              <h3>{researchText(lang, area).title}</h3>
+              <p class="research-card-ko">{isEn ? area.titleKo : area.title}</p>
+              <div class="research-card-tags">
+                {area.keywords.slice(0, 4).map((kw) => (
+                  <span class="tag">{kw}</span>
+                ))}
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Publications -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">{t('home.recentPubs')}</h2>
+      <p class="section-subtitle">{t('home.recentPubsSub')} {siteConfig.abbreviation}</p>
+      <div class="pub-list">
+        {latestPubs.map((pub) => (
+          <article class="pub-item">
+            <span class="pub-year">{pub.year}</span>
+            <div class="pub-content">
+              <h4 class="pub-title">{pub.title}</h4>
+              <p class="pub-meta">{pub.authors}</p>
+              <p class="pub-journal">
+                <em>{pub.journal}</em>
+                {pub.volume && `, ${pub.volume}`}
+                {pub.articleNumber && `, ${pub.articleNumber}`}
+              </p>
+              {pub.doi && (
+                <a
+                  href={`https://doi.org/${pub.doi}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pub-doi"
+                >
+                  DOI
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="section-cta">
+        <a href={`${lb}publications/`} class="btn btn-primary">{t('home.allPubs')}</a>
+        <a href={siteConfig.scholarUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          {t('home.scholarProfile')}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- People -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">{t('home.team')}</h2>
+      <p class="section-subtitle">{t('home.teamSub')} {siteConfig.abbreviation}</p>
+      <div class="grid grid-4 people-grid">
+        {members.map((member) => (
+          <div class="card people-card">
+            {member.photo ? (
+              <img
+                src={`${base}${member.photo.replace(/^\//, '')}`}
+                alt={member.name}
+                class="people-photo"
+                loading="lazy"
+              />
+            ) : (
+              <div class="people-avatar" aria-hidden="true">
+                {member.name.charAt(0)}
+              </div>
+            )}
+            <h4>{member.name}</h4>
+            {member.nameKo && <p class="people-name-ko">{member.nameKo}</p>}
+            <p class="people-role">{roleText(lang, member)}</p>
+          </div>
+        ))}
+      </div>
+      <div class="section-cta">
+        <a href={`${lb}people/`} class="btn btn-outline">{t('home.allMembers')}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open Positions CTA -->
+  <section class="section section-cta-banner">
+    <div class="container cta-inner">
+      <h2>{t('home.join')}</h2>
+      <p>{t('home.joinText')}</p>
+      <div class="hero-actions">
+        <a href={`${lb}openings/`} class="btn btn-primary">{t('home.openPositions')}</a>
+        <a href={`mailto:${siteConfig.email}`} class="btn btn-outline btn-outline-white">
+          {t('home.contactUs')}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: white;
+    min-height: 66vh;
+    display: flex;
+    align-items: center;
+    padding: var(--space-12) 0;
+    text-align: center;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 62%;
+    z-index: -2;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(13, 71, 161, 0.40) 0%,
+        rgba(21, 101, 192, 0.14) 45%,
+        rgba(13, 71, 161, 0.38) 100%
+      );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), 0 2px 16px rgba(0, 0, 0, 0.5);
+  }
+
+  .hero-panel {
+    width: 100%;
+    padding: var(--space-12) 0;
+    background: rgba(9, 46, 105, 0.42);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .hero-dept {
+    font-size: var(--text-sm);
+    opacity: 0.8;
+    margin-bottom: var(--space-4);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 800;
+    color: white;
+    margin-bottom: var(--space-2);
+    line-height: 1.2;
+  }
+
+  .hero-title-ko {
+    font-size: var(--text-lg);
+    opacity: 0.7;
+    margin-bottom: var(--space-6);
+  }
+
+  .hero-slogan {
+    font-size: var(--text-xl);
+    font-weight: 600;
+    font-style: italic;
+    margin-bottom: var(--space-6);
+    opacity: 0.95;
+  }
+
+  .hero-pillars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-8);
+  }
+
+  .pillar {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    padding: var(--space-2) var(--space-4);
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .pillar-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-outline-white {
+    border-color: rgba(255, 255, 255, 0.6);
+    color: white;
+  }
+
+  .btn-outline-white:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: white;
+    color: white;
+  }
+
+  /* About Home */
+  .about-home {
+    max-width: 800px;
+    margin-bottom: var(--space-8);
+  }
+
+  .about-home p {
+    font-size: var(--text-lg);
+    color: var(--color-text-light);
+    margin-bottom: var(--space-4);
+    line-height: 1.8;
+  }
+
+  /* Research Cards */
+  .research-card {
+    text-decoration: none;
+    color: var(--color-text);
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .research-card-img-wrap {
+    overflow: hidden;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .research-card-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .research-card:hover .research-card-img {
+    transform: scale(1.05);
+  }
+
+  .research-card-body {
+    padding: var(--space-4) var(--space-6) var(--space-6);
+  }
+
+  .research-card h3 {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-1);
+  }
+
+  .research-card-ko {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-3);
+  }
+
+  .research-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  /* Publications */
+  .pub-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+  }
+
+  .pub-item {
+    display: flex;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    background: var(--color-bg-card);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border-light);
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+
+  .pub-item:hover {
+    border-color: var(--color-primary-bg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pub-year {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-primary);
+    min-width: 50px;
+    padding-top: 2px;
+  }
+
+  .pub-title {
+    font-size: var(--text-base);
+    font-weight: 600;
+    margin-bottom: var(--space-1);
+    line-height: 1.4;
+  }
+
+  .pub-meta {
+    font-size: var(--text-sm);
+    color: var(--color-text-light);
+    margin-bottom: var(--space-1);
+  }
+
+  .pub-journal {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-2);
+  }
+
+  .pub-doi {
+    font-size: var(--text-xs);
+    padding: 2px 8px;
+    background: var(--color-primary-bg);
+    color: var(--color-primary);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+  }
+
+  /* People */
+  .people-card {
+    text-align: center;
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .people-photo {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    margin: 0 auto var(--space-3);
+  }
+
+  .people-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-full);
+    background: var(--color-primary-bg);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    margin: 0 auto var(--space-3);
+  }
+
+  .people-card h4 {
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-1);
+  }
+
+  .people-name-ko {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-1);
+  }
+
+  .people-role {
+    font-size: var(--text-xs);
+    color: var(--color-text-light);
+  }
+
+  /* CTA Banner */
+  .section-cta-banner {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+    color: white;
+    text-align: center;
+    padding: var(--space-12) 0;
+  }
+
+  .section-cta-banner h2 {
+    color: white;
+    margin-bottom: var(--space-3);
+  }
+
+  .section-cta-banner p {
+    opacity: 0.9;
+    margin-bottom: var(--space-6);
+    font-size: var(--text-lg);
+  }
+
+  .section-cta {
+    text-align: center;
+    margin-top: var(--space-8);
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      padding: var(--space-12) 0 var(--space-8);
+    }
+
+    .pillar-dot { display: none; }
+
+    .pub-item {
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .research-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .people-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

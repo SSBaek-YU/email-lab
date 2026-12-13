@@ -321,3 +321,17 @@ button {
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ===== CJK typography (Chinese / Japanese pages) ===== */
+html:lang(zh-CN) {
+  --font-sans: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif;
+}
+html:lang(ja) {
+  --font-sans: 'Inter', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
+}
+html:lang(zh-CN) body,
+html:lang(ja) body {
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}

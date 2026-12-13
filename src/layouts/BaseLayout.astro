@@ -3,6 +3,9 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 import { siteConfig } from '../data/site';
+import { locales, langMeta, getLangFromPath, switchLangPath } from '../i18n/config';
+import { useT } from '../i18n/ui';
+import { siteText } from '../i18n/content';
 
 interface Props {
   title: string;
@@ -11,13 +14,17 @@ interface Props {
   noIndex?: boolean;
 }
 
-const { title, description = `${siteConfig.labName} - ${siteConfig.department}, ${siteConfig.university}`, ogImage, noIndex = false } = Astro.props;
+const lang = getLangFromPath(Astro.url.pathname);
+const t = useT(lang);
+const labName = siteText(lang, 'labName', siteConfig.labName);
+const { title, description = `${labName} - ${siteText(lang, 'department', siteConfig.department)}, ${siteText(lang, 'university', siteConfig.university)}`, ogImage, noIndex = false } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
-const pageTitle = title === 'Home' ? `${siteConfig.abbreviation} | ${siteConfig.labName}` : `${title} | ${siteConfig.abbreviation}`;
+const pageTitle = title === 'Home' ? `${siteConfig.abbreviation} | ${labName}` : `${title} | ${siteConfig.abbreviation}`;
+const alternates = locales.map((l) => ({ hreflang: langMeta[l].htmlLang, href: new URL(switchLangPath(Astro.url.pathname, l), Astro.site).toString() }));
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={langMeta[lang].htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,6 +32,8 @@ const pageTitle = title === 'Home' ? `${siteConfig.abbreviation} | ${siteConfig.
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    {!noIndex && alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    {!noIndex && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
 
     <!-- Google Fonts (loaded non-render-blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -49,6 +58,7 @@ const pageTitle = title === 'Home' ? `${siteConfig.abbreviation} | ${siteConfig.
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={langMeta[lang].ogLocale} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -86,7 +96,7 @@ const pageTitle = title === 'Home' ? `${siteConfig.abbreviation} | ${siteConfig.
   </head>
   <body>
     <a href="#main-content" class="sr-only" style="position:fixed;top:0;left:0;z-index:9999;padding:1rem;background:var(--color-primary);color:white;">
-      Skip to main content
+      {t('skip')}
     </a>
     <Header />
     <main id="main-content">

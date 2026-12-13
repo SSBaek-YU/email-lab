@@ -1,26 +1,32 @@
 ---
-const rawBase = import.meta.env.BASE_URL;
-const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+import LangSwitcher from './LangSwitcher.astro';
+import { getLangFromPath, langBase } from '../i18n/config';
+import { useT, type UIKey } from '../i18n/ui';
 
-const navItems = [
-  { label: 'Home', labelKo: '홈', href: base },
-  { label: 'About', labelKo: '소개', href: `${base}about/` },
-  { label: 'Research', labelKo: '연구', href: `${base}research/` },
-  { label: 'People', labelKo: '구성원', href: `${base}people/` },
-  { label: 'Publications', labelKo: '논문', href: `${base}publications/` },
-  { label: 'Projects', labelKo: '연구과제', href: `${base}projects/` },
-  { label: 'News', labelKo: '소식', href: `${base}news/` },
-  { label: 'Gallery', labelKo: '갤러리', href: `${base}gallery/` },
-  { label: 'Openings', labelKo: '모집', href: `${base}openings/` },
-  { label: 'Contact', labelKo: '연락처', href: `${base}contact/` },
+const lang = getLangFromPath(Astro.url.pathname);
+const t = useT(lang);
+const base = langBase(lang);
+
+const navKeys: [UIKey, string][] = [
+  ['nav.home', ''],
+  ['nav.about', 'about/'],
+  ['nav.research', 'research/'],
+  ['nav.people', 'people/'],
+  ['nav.publications', 'publications/'],
+  ['nav.projects', 'projects/'],
+  ['nav.news', 'news/'],
+  ['nav.gallery', 'gallery/'],
+  ['nav.openings', 'openings/'],
+  ['nav.contact', 'contact/'],
 ];
+const navItems = navKeys.map(([key, path]) => ({ label: t(key), href: `${base}${path}` }));
 
-const currentPath = Astro.url.pathname;
+const currentPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 ---
 
 <header class="site-header" id="site-header">
   <div class="container header-inner">
-    <a href={base} class="logo" aria-label="EMAIL Lab Home">
+    <a href={base} class="logo" aria-label={`EMAIL Lab ${t('nav.home')}`}>
       <span class="logo-abbr">EMAIL</span>
       <span class="logo-full">Lab</span>
     </a>
@@ -40,15 +46,18 @@ const currentPath = Astro.url.pathname;
       </ul>
     </nav>
 
+    <div class="header-right">
+      <LangSwitcher />
     <button
       class="mobile-toggle"
       id="mobile-toggle"
-      aria-label="Toggle navigation menu"
+      aria-label={t('nav.menu')}
       aria-expanded="false"
       aria-controls="main-nav"
     >
       <span class="hamburger"></span>
     </button>
+    </div>
   </div>
 </header>
 
@@ -88,6 +97,13 @@ const currentPath = Astro.url.pathname;
     text-decoration: none;
   }
 
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .logo { white-space: nowrap; flex-shrink: 0; }
   .logo:hover { color: var(--color-primary-dark); }
   .logo-abbr { letter-spacing: 1px; }
   .logo-full { font-weight: 400; color: var(--color-text-light); font-size: var(--text-base); }
@@ -107,6 +123,7 @@ const currentPath = Astro.url.pathname;
     border-radius: var(--radius-md);
     transition: all var(--transition);
     text-decoration: none;
+    white-space: nowrap;
   }
 
   .nav-link:hover {
@@ -170,7 +187,9 @@ const currentPath = Astro.url.pathname;
     transform: rotate(-45deg);
   }
 
-  @media (max-width: 960px) {
+  /* Collapse to the hamburger menu before the (longer) Chinese/Japanese
+     labels and the language flags run out of room. */
+  @media (max-width: 1180px) {
     .mobile-toggle {
       display: flex;
     }
