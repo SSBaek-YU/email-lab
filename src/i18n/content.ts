@@ -265,6 +265,16 @@ export const galleryText = (lang: Lang, e: { id: string; title: string }) => get
 
 // ---------------------------------------------------------------- news
 const news: Record<string, Tr<{ title: string; summary: string }>> = {
+  '2026-top-2-percent-scientists': {
+    zh: {
+      title: 'Sang-Soo Baek 教授入选 2026 年“全球前2%顶尖科学家”',
+      summary: 'Baek 教授连续第二年入选爱思唯尔与斯坦福大学发布的“全球前2%顶尖科学家”榜单。',
+    },
+    ja: {
+      title: 'ペク・サンス教授、2026年「世界のトップ2%科学者」に選出',
+      summary: 'ペク教授が2年連続で Elsevier とスタンフォード大学による「世界のトップ2%科学者」リストに選ばれました。',
+    },
+  },
   '2025-top-2-percent-scientists': {
     zh: {
       title: 'Sang-Soo Baek 教授入选 2025 年“全球前2%顶尖科学家”',
