@@ -51,7 +51,7 @@ export const people: Person[] = [
       'Editor, Water Research (2026–present)',
       'Associate Editor, Water Research (2025–2026)',
       'Secretary, Academic Committee & Editorial Committee, Korean Society on Water Environment (2025–2026)',
-      'Elsevier & Stanford World\'s Top 2% Scientists (2025)',
+      'Elsevier & Stanford World\'s Top 2% Scientists (2025, 2026)',
     ],
   },
   {

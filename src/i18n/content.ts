@@ -105,6 +105,10 @@ export function researchText<T extends { id: string; title: string; description:
 
 // ---------------------------------------------------------------- awards
 const awards: Record<string, Tr<{ title: string; organization: string }>> = {
+  'award-top2-2026': {
+    zh: { title: '爱思唯尔与斯坦福大学“全球前2%顶尖科学家”', organization: '爱思唯尔（Elsevier）/ 斯坦福大学' },
+    ja: { title: 'Elsevier・スタンフォード大学「世界のトップ2%科学者」', organization: 'Elsevier / スタンフォード大学' },
+  },
   'award-top2': {
     zh: { title: '爱思唯尔与斯坦福大学“全球前2%顶尖科学家”', organization: '爱思唯尔（Elsevier）/ 斯坦福大学' },
     ja: { title: 'Elsevier・スタンフォード大学「世界のトップ2%科学者」', organization: 'Elsevier / スタンフォード大学' },
@@ -175,9 +179,9 @@ const piInfo: Record<string, Tr> = {
     zh: '韩国水环境学会 学术委员会及编辑委员会 干事（2025–2026）',
     ja: '韓国水環境学会 学術委員会・編集委員会 幹事（2025–2026）',
   },
-  "Elsevier & Stanford World's Top 2% Scientists (2025)": {
-    zh: '入选爱思唯尔与斯坦福大学“全球前2%顶尖科学家”（2025）',
-    ja: 'Elsevier・スタンフォード大学「世界のトップ2%科学者」選出（2025）',
+  "Elsevier & Stanford World's Top 2% Scientists (2025, 2026)": {
+    zh: '入选爱思唯尔与斯坦福大学“全球前2%顶尖科学家”（2025、2026）',
+    ja: 'Elsevier・スタンフォード大学「世界のトップ2%科学者」選出（2025、2026）',
   },
 };
 export const piInfoText = (lang: Lang, en: string) => get(lang, en, piInfo[en]);

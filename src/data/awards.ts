@@ -12,6 +12,13 @@ export interface Award {
 
 export const awards: Award[] = [
   {
+    id: 'award-top2-2026',
+    title: "Elsevier & Stanford World's Top 2% Scientists",
+    organization: 'Elsevier / Stanford University',
+    year: 2026,
+    verified: true,
+  },
+  {
     id: 'award-top2',
     title: "Elsevier & Stanford World's Top 2% Scientists",
     organization: 'Elsevier / Stanford University',
