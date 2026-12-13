@@ -20,6 +20,30 @@ export interface Publication {
 export const publications: Publication[] = [
   // ===== 2026 =====
   {
+    id: 90,
+    authors: 'Sudusinghe, K. D., Lim, Y. K., Hong, S. H., Kim, Y., Baek, S. S., & Baek, S. H.',
+    title: 'Microalgae-mediated aggregation facilitates the vertical transport of microplastics: the role of Cylindrotheca closterium under simulated conditions',
+    journal: 'Marine Environmental Research',
+    year: 2026,
+    volume: '222',
+    pages: '108441',
+    doi: '10.1016/j.marenvres.2026.108441',
+    researchArea: 'water-quality-hab',
+    category: 'international',
+  },
+  {
+    id: 89,
+    authors: 'Aditama, F. Y., Park, J., Jeung, M., Yun, D., Kim, S., & Baek, S. S.',
+    title: 'Augmented reality visualization of SWAT+ hydrological simulations via a GPS-based mobile application',
+    journal: 'Urban Water Journal',
+    year: 2026,
+    pages: '1–23',
+    doi: '10.1080/1573062X.2026.2736591',
+    researchArea: 'hydro-modeling',
+    category: 'international',
+    authorRole: 'corresponding',
+  },
+  {
     id: 88,
     authors: 'Lee, H., Zhumabieke, M., Lee, S., Baek, S. S., Lee, S. D., & Park, J. H.',
     title: 'Disrupted flow regimes amplify climate-driven variability in cyanobacteria and CH4 dynamics in weir-regulated rivers',
@@ -1003,6 +1027,20 @@ export const publications: Publication[] = [
     authorRole: 'first',
   },
   // ===== Korean Journals =====
+  {
+    id: 7.6,
+    authors: 'Kim, S., Lee, T., Cho, J., Kim, M., Song, J., Jang, J., & Baek, S.',
+    title: 'Optimization of Low Impact Development (LID) design for reducing runoff and suspended solids using Storm Water Management Model (SWMM)',
+    journal: 'Journal of Korean Society on Water Environment',
+    year: 2025,
+    volume: '41',
+    issue: '6',
+    pages: '510–523',
+    doi: '10.15681/KSWE.2025.41.6.510',
+    researchArea: 'hydro-modeling',
+    category: 'domestic',
+    authorRole: 'corresponding',
+  },
   {
     id: 7.5,
     category: 'domestic',
